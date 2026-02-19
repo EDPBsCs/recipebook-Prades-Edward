@@ -2,6 +2,8 @@ from django.db import models
 from django.urls import reverse
 
 # model initializations, 200 for length just in case
+
+# Ingredient Model
 class Ingredient(models.Model):
     name = models.CharField(max_length=200)
     def __str__(self):
@@ -9,7 +11,7 @@ class Ingredient(models.Model):
     def get_absolute_url(self):
         return reverse("ingredient_detail", args=[str(self.id)])
 
-
+# Recipe Model
 class Recipe(models.Model):
     name = models.CharField(max_length=200)
 
@@ -19,7 +21,7 @@ class Recipe(models.Model):
     def get_absolute_url(self):
         return reverse("recipe_detail", args=[str(self.id)])
 
-
+# The model for the contents
 class RecipeIngredient(models.Model):
     quantity = models.CharField(max_length=100)
     ingredient = models.ForeignKey(
