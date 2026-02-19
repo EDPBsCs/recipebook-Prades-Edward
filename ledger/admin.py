@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Recipe, RecipeIngredient
+from .models import Recipe, RecipeIngredient, Ingredient
 
 # BONUSP OINT 2: admin panel for Recipe with an inline Admin fo rRecipeIngredient
 class RecipeIngredientInline(admin.TabularInline):
@@ -10,3 +10,8 @@ class RecipeIngredientInline(admin.TabularInline):
 # BONUS POINT 1: admin panel for Recipe only
 class RecipeAdmin(admin.ModelAdmin):
     inlines = [RecipeIngredientInline]
+
+# bandaid for ingredients
+@admin.register(Ingredient)
+class IngredientAdmin(admin.ModelAdmin):
+    pass
