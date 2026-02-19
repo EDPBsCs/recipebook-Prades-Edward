@@ -7,16 +7,16 @@ def recipe_list(request):
     # retrieve all Recipe objects
     recipes = Recipe.objects.all()
 
-    # Sends the recipes to the template
+    # Sends the recipes to the template (FIXED)
     return render(request, "ledger/recipe_list.html", {"recipes": recipes})
 
 # details papge of the recipe
 def recipe_detail(request, pk):
 
-    # gets recipe
+    # gets recicpe
     recipe = get_object_or_404(Recipe, pk=pk)
 
-    # Sendd recipe object to template
+    # Send recipe object to template (Finally works)
     return render(
         request,
         "ledger/recipe_detail.html",
