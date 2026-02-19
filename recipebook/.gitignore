@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# Database
+db.sqlite3
+
+# Environment 
+.env
+
+# OS Files
+.DS_store
