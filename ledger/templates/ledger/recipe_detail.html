@@ -1,13 +1,22 @@
-{% extends "ledger/base.html" %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Book</title>
+</head>
+<body>
 
-{% block content %}
-<h2>{{ recipe_name }}</h2>
+    <h1>Recipe Book</h1>
+    <h2>{{ recipe.name }}</h2>
 
-<ul>
-    {% for item in ingredients %}
-        <li>
-            {{ item.name }} — {{ item.quantity }}
-        </li>
-    {% endfor %}
-</ul>
-{% endblock %}
+    <ul>
+        {% for item in recipe.Ingredients.all %}
+            <li>
+                {{ item.quantity }} - {{ item.ingredient.name }}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <a href="/recipes/list/">Back to list</a>
+
+</body>
+</html>
