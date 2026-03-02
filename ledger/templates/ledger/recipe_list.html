@@ -1,15 +1,16 @@
 {% extends "ledger/base.html" %}
 
+{% block page_title %}Recipe List{% endblock %}
+
 {% block content %}
 <h2>Recipe List</h2>
-
 <ul>
     {% for recipe in recipes %}
         <li>
-            <a href="{{ recipe.get_absolute_url }}">
-                {{ recipe.name }}
-            </a>
+            <a href="{{ recipe.get_absolute_url }}">{{ recipe.name }}</a>
         </li>
+    {% empty %}
+        <li>No recipes available.</li>
     {% endfor %}
 </ul>
 {% endblock %}
