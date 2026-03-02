@@ -7,6 +7,7 @@
 
     <h1>Recipe Book</h1>
     <h2>{{ recipe.name }}</h2>
+    <p><strong>Author:</strong> {{ recipe.author.name }}</p>
 
     <ul>
         {% for item in recipe.Ingredients.all %}
