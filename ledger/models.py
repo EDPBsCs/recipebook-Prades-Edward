@@ -30,7 +30,7 @@ class Profile(models.Model):
 class Recipe(models.Model):
     name = models.CharField(max_length=255)
 
-    author = models.ForeignKey(
+    author = models.ForeignKey( # FK to profile
         Profile,
         on_delete=models.CASCADE,
         related_name='recipes'

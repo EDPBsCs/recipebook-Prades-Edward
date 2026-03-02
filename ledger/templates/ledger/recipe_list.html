@@ -1,19 +1,17 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Recipe Book</title>
-</head>
-<body>
-    <h1>Recipe Book</h1>
-    <ul>
-        {% for recipe in recipes %}
-            <li>
-                <a href="{{ recipe.get_absolute_url }}">
-                    {{ recipe.name }}
-                </a>
-            </li>
-        {% endfor %}
-    </ul>
+{% extends "base.html" %}
 
-</body>
-</html>
+{% block page_heading %}
+Recipe List
+{% endblock %}
+
+{% block content %}
+<ul>
+    {% for recipe in recipes %}
+        <li>
+            <a href="{{ recipe.get_absolute_url }}">
+                {{ recipe.name }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}
