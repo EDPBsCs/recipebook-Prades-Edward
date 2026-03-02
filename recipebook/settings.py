@@ -54,8 +54,8 @@ ROOT_URLCONF = 'recipebook.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
-        'APP_DIRS': True,
+        'DIRS': [],  
+        'APP_DIRS': True, 
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',
@@ -66,6 +66,11 @@ TEMPLATES = [
         },
     },
 ]
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
 
 WSGI_APPLICATION = 'recipebook.wsgi.application'
 
@@ -99,9 +104,9 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-LOGIN_REDIRECT_URL = 'recipe_list'  # redirect after login
-LOGOUT_REDIRECT_URL = 'login'       # redirect after logout
-LOGIN_URL = 'login'                 # decorator uses this
+LOGIN_REDIRECT_URL = '/'  
+LOGOUT_REDIRECT_URL = '/'      
+LOGIN_URL = 'login'                 
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/

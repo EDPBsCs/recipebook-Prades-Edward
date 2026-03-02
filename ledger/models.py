@@ -26,7 +26,7 @@ class Recipe(models.Model):
     created_on = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.title
+        return self.name
     
 # Ingredient Model
 class Ingredient(models.Model):
