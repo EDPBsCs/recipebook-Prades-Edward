@@ -55,7 +55,7 @@ ROOT_URLCONF = 'recipebook.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -99,6 +99,9 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+LOGIN_REDIRECT_URL = 'recipe_list'  # redirect after login
+LOGOUT_REDIRECT_URL = 'login'       # redirect after logout
+LOGIN_URL = 'login'                 # decorator uses this
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
