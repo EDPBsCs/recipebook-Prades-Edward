@@ -23,3 +23,13 @@ def recipe_detail(request, pk):
         "ledger/recipe_detail.html",
         {"recipe": recipe},
     )
+
+# redirects to login until logged in
+@login_required
+def recipe_detail(request, pk):
+    recipe = get_object_or_404(Recipe, pk=pk)
+    return render(
+        request,
+        'ledger/recipe_detail.html',
+        {'recipe': recipe}
+    )

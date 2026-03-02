@@ -30,10 +30,12 @@ class Profile(models.Model):
 class Recipe(models.Model):
     name = models.CharField(max_length=255)
 
-    author = models.ForeignKey( # FK to profile
+    author = models.ForeignKey( # FIXED FK for profile
         Profile,
         on_delete=models.CASCADE,
-        related_name='recipes'
+        related_name='recipes',
+        null=True,
+        blank=True
     )
 
     created_on = models.DateTimeField(auto_now_add=True)
