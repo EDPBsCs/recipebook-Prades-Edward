@@ -1,6 +1,6 @@
-from django.contrib.auth.models import User
 from django.db import models
 from django.urls import reverse
+from django.contrib.auth.models import User
 
 # model initializations, 200 for length just in case
 
@@ -12,14 +12,30 @@ class Ingredient(models.Model):
     def get_absolute_url(self):
         return reverse("ingredient_detail", args=[str(self.id)])
 
+# The model for Profile
+class Profile(models.Model):
+
+    user = models.OneToOneField( # 1-2-1 to User
+        User,
+        on_delete=models.CASCADE,
+        related_name='profile'
+    )
+    name = models.CharField(max_length=50) # name with max 50 characters
+    short_bio = models.TextField()         # short bio with default 255
+
+    def __str__(self):
+        return self.name
+
 # Recipe Model (UPDATED)
 class Recipe(models.Model):
     name = models.CharField(max_length=255)
+
     author = models.ForeignKey(
-        Profile, # prob why its broken
+        Profile,
         on_delete=models.CASCADE,
-        related_name="recipes",
+        related_name='recipes'
     )
+
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
 
@@ -27,8 +43,10 @@ class Recipe(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        from django.urls import reverse
-        return reverse("recipe_detail", kwargs={"pk": self.pk})
+        return reverse(
+            'recipe_detail',
+            kwargs={'pk': self.pk}
+        )
 
 # The model for the contents
 class RecipeIngredient(models.Model):
@@ -47,15 +65,3 @@ class RecipeIngredient(models.Model):
     def __str__(self):
         return f"{self.quantity} of {self.ingredient.name}"
 
-# The model for Profile
-class Profile(models.Model):
-    user = models.OneToOneField(
-        User,
-        on_delete=models.CASCADE,
-        related_name="profile",
-    )
-    name = models.CharField(max_length=50) # name, max 50
-    short_bio = models.TextField()         # bio with default 255
-
-    def __str__(self):
-        return self.name
