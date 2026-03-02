@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404
 from .models import Recipe
+from django.contrib.auth.decorators import login_required
 
 # Displays the recipe list in the DB
 def recipe_list(request):
