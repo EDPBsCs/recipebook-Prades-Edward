@@ -8,4 +8,5 @@ urlpatterns = [
 
     # NEW URL CHANGE LINK TO NEW ONE AND DELETE OLD ONEN
     path('recipe/<int:pk>/', views.recipe_detail, name='recipe_detail'),
+    
 ]

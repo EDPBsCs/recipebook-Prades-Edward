@@ -18,18 +18,10 @@ def recipe_detail(request, pk):
     recipe = get_object_or_404(Recipe, pk=pk)
 
     # Send recipe object to template (Finally works)
-    return render(
-        request,
-        "ledger/recipe_detail.html",
-        {"recipe": recipe},
-    )
+    return render( request, "ledger/recipe_detail.html", {"recipe": recipe},)
 
 # redirects to login until logged in
 @login_required
 def recipe_detail(request, pk):
     recipe = get_object_or_404(Recipe, pk=pk)
-    return render(
-        request,
-        'ledger/recipe_detail.html',
-        {'recipe': recipe}
-    )
+    return render(request, 'ledger/recipe_detail.html', {'recipe': recipe})

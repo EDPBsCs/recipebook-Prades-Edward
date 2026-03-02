@@ -5,14 +5,8 @@ Recipe Detail
 {% endblock %}
 
 {% block content %}
-<h3>{{ recipe.name }}</h3>
-
-<p><strong>Author:</strong> {{ recipe.author.name }}</p>
-
-<ul>
-    {% for item in recipe.recipe_ingredients.all %}
-        <li>{{ item.quantity }} - {{ item.ingredient.name }}</li>
-    {% endfor %}
-</ul>
+<h1>{{ recipe.title }}</h1>
+<p>{{ recipe.description }}</p>
+<p>Author: {{ recipe.author }}</p>
 {% endblock %}
 

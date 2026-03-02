@@ -4,7 +4,7 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    path('', include('ledger.urls')),  # ROUTES
+    path('', include('ledger.urls')), # MAIN ROUTE
 
-    path('accounts/', include('django.contrib.auth.urls')),  # login/logout redirectory (?fixed)
+    path('accounts/', include('django.contrib.auth.urls')), # MAIN ISSUE
 ]
