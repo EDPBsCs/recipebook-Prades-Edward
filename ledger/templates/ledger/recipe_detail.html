@@ -1,12 +1,8 @@
 {% extends "ledger/base.html" %}
 
-{% block page_heading %}
-Recipe Detail
-{% endblock %}
-
 {% block content %}
-<h1>{{ recipe.title }}</h1>
+<h2>{{ recipe.name }}</h2>
 <p>{{ recipe.description }}</p>
-<p>Author: {{ recipe.author }}</p>
+<p>Author: {{ recipe.author.username }}</p>
+<p>Created on: {{ recipe.created_on }}</p>
 {% endblock %}
-
