@@ -12,15 +12,23 @@ class Ingredient(models.Model):
     def get_absolute_url(self):
         return reverse("ingredient_detail", args=[str(self.id)])
 
-# Recipe Model
+# Recipe Model (UPDATED)
 class Recipe(models.Model):
-    name = models.CharField(max_length=200)
+    name = models.CharField(max_length=255)
+    author = models.ForeignKey(
+        Profile, # prob why its broken
+        on_delete=models.CASCADE,
+        related_name="recipes",
+    )
+    created_on = models.DateTimeField(auto_now_add=True)
+    updated_on = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("recipe_detail", args=[str(self.id)])
+        from django.urls import reverse
+        return reverse("recipe_detail", kwargs={"pk": self.pk})
 
 # The model for the contents
 class RecipeIngredient(models.Model):
