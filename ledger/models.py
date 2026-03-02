@@ -1,16 +1,8 @@
 from django.db import models
-from django.urls import reverse
 from django.contrib.auth.models import User
+from django.urls import reverse
 
 # model initializations, 200 for length just in case
-
-# Ingredient Model
-class Ingredient(models.Model):
-    name = models.CharField(max_length=200)
-    def __str__(self):
-        return self.name
-    def get_absolute_url(self):
-        return reverse("ingredient_detail", args=[str(self.id)])
 
 # The model for Profile
 class Profile(models.Model):
@@ -34,6 +26,7 @@ class Recipe(models.Model):
         Profile,
         on_delete=models.CASCADE,
         related_name='recipes',
+        default="Anonymous",
         null=True,
         blank=True
     )
@@ -49,6 +42,14 @@ class Recipe(models.Model):
             'recipe_detail',
             kwargs={'pk': self.pk}
         )
+    
+# Ingredient Model
+class Ingredient(models.Model):
+    name = models.CharField(max_length=200)
+    def __str__(self):
+        return self.name
+    def get_absolute_url(self):
+        return reverse("ingredient_detail", args=[str(self.id)])
 
 # The model for the contents
 class RecipeIngredient(models.Model):
