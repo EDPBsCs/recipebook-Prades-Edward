@@ -10,6 +10,8 @@ Recipe List
 
 {% for recipe in recipes %}
 
+<a href="{% url 'recipe_add' %}">Add Recipe</a>
+
 <li>
 <a href="{{ recipe.get_absolute_url }}">
 {{ recipe.name }}
