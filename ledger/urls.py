@@ -1,12 +1,7 @@
 from django.urls import path
-from . import views
+from .views import RecipeListView, RecipeDetailView
 
 urlpatterns = [
-
-    # MAIN LINK MAKE SURE TO RECONFIRM TO SEE IF IT WORKS
-    path('', views.recipe_list, name='recipe_list'),
-
-    # NEW URL CHANGE LINK TO NEW ONE AND DELETE OLD ONEN
-    path('recipe/<int:pk>/', views.recipe_detail, name='recipe_detail'),
-    
+    path('recipes/list', RecipeListView.as_view(), name='recipe_list'),
+    path('recipe/<int:pk>', RecipeDetailView.as_view(), name='recipe_detail'),
 ]
