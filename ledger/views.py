@@ -1,7 +1,14 @@
-from django.views.generic import ListView, DetailView
+from django.views.generic import ListView, DetailView, CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Recipe
+from django.urls import reverse_lazy
 
+
+class RecipeCreateView(LoginRequiredMixin, CreateView): 
+    model = Recipe
+    fields = ['name', 'author']
+    template_name = "ledger/recipe_form.html"
+    success_url = reverse_lazy('recipe_list')
 
 class RecipeListView(ListView):
     model = Recipe

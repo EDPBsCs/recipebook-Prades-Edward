@@ -8,16 +8,6 @@ Recipe Detail
 
 <h3>{{ object.name }}</h3>
 
-<p>Author: {{ object.author.name }}</p>
-
-<h3>Images</h3>
-
-{% for image in object.images.all %}
-
-<img src="{{ image.image.url }}" alt="{{ image.description }}" width="300">
-
-{% endfor %}
-
 <ul>
 
 {% for ri in object.recipe_ingredients.all %}
