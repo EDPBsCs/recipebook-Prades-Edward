@@ -1,19 +1,25 @@
 {% extends "ledger/base.html" %}
 
-{% block page_title %}Recipe Detail{% endblock %}
+{% block page_title %}
+Recipe Detail
+{% endblock %}
 
 {% block content %}
-<h2>{{ recipe.name }}</h2>
-<p>{{ recipe.description }}</p>
-<p>Author: {{ recipe.author.username }}</p>
-<p>Created on: {{ recipe.created_on }}</p>
 
-<h3>Ingredients</h3>
+<h3>{{ object.name }}</h3>
+
+<p>Author: {{ object.author.name }}</p>
+
 <ul>
-    {% for ri in recipe.Ingredients.all %}
-        <li>{{ ri.quantity }} of {{ ri.ingredient.name }}</li>
-    {% empty %}
-        <li>No ingredients listed.</li>
-    {% endfor %}
+
+{% for ri in object.recipe_ingredients.all %}
+
+<li>
+{{ ri.quantity }} {{ ri.ingredient.name }}
+</li>
+
+{% endfor %}
+
 </ul>
+
 {% endblock %}
