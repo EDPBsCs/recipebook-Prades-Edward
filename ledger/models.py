@@ -2,54 +2,43 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.urls import reverse
 
-# model initializations, 200 for length just in case
 
-# The model for Profile
-class Profile(models.Model):
-
-    user = models.OneToOneField( # 1-2-1 to User
-        User,
-        on_delete=models.CASCADE,
-        related_name='profile'
-    )
-    name = models.CharField(max_length=50) # name with max 50 characters
-    short_bio = models.TextField()         # short bio with default 255
+class Ingredient(models.Model):
+    name = models.CharField(max_length=100)
 
     def __str__(self):
         return self.name
 
-# Recipe Model (UPDATED)
+    def get_absolute_url(self):
+        return reverse('recipe_list')
+
+
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    name = models.CharField(max_length=50)
+    short_bio = models.TextField()
+
+    def __str__(self):
+        return self.name
+
+
 class Recipe(models.Model):
     name = models.CharField(max_length=200)
-    description = models.TextField()
-    author = models.ForeignKey(User, on_delete=models.CASCADE)
+    author = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="recipes")
     created_on = models.DateTimeField(auto_now_add=True)
+    updated_on = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.name
-    
-# Ingredient Model
-class Ingredient(models.Model):
-    name = models.CharField(max_length=200)
-    def __str__(self):
-        return self.name
+
     def get_absolute_url(self):
-        return reverse("ingredient_detail", args=[str(self.id)])
+        return reverse('recipe_detail', kwargs={'pk': self.pk})
 
-# The model for the contents
+
 class RecipeIngredient(models.Model):
+    recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name="recipe_ingredients")
+    ingredient = models.ForeignKey(Ingredient, on_delete=models.CASCADE, related_name="ingredient_recipes")
     quantity = models.CharField(max_length=100)
-    ingredient = models.ForeignKey(
-        Ingredient,
-        on_delete=models.CASCADE,
-        related_name="recipe"
-    )
-    recipe = models.ForeignKey(
-        Recipe,
-        on_delete=models.CASCADE,
-        related_name="Ingredients"
-    )
 
     def __str__(self):
-        return f"{self.quantity} of {self.ingredient.name}"
-
+        return f"{self.quantity} {self.ingredient.name}"

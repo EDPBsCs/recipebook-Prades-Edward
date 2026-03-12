@@ -1,22 +1,15 @@
 from django.contrib import admin
-from .models import Profile, Recipe, Ingredient, RecipeIngredient
+from .models import Recipe, Ingredient, RecipeIngredient
 
 
-@admin.register(Profile)
-class ProfileAdmin(admin.ModelAdmin):
-    list_display = ('name', 'user')
+class RecipeIngredientInline(admin.TabularInline):
+    model = RecipeIngredient
+    extra = 1
 
 
-@admin.register(Recipe)
 class RecipeAdmin(admin.ModelAdmin):
-    list_display = ('name', 'author', 'created_on')
+    inlines = [RecipeIngredientInline]
 
 
-@admin.register(Ingredient)
-class IngredientAdmin(admin.ModelAdmin):
-    list_display = ('name',)
-
-
-@admin.register(RecipeIngredient)
-class RecipeIngredientAdmin(admin.ModelAdmin):
-    list_display = ('recipe', 'ingredient', 'quantity')
+admin.site.register(Recipe, RecipeAdmin)
+admin.site.register(Ingredient)
